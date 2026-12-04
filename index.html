@@ -171,6 +171,26 @@
     .link.primary{background:linear-gradient(135deg,rgba(125,211,252,.16),rgba(167,243,208,.08));border-color:rgba(125,211,252,.28)}
     .link.repo{flex:0 0 auto;min-width:82px}
     .icon{width:16px;height:16px;display:inline-block}
+    .spotlight{grid-column:1/-1;min-height:0;border-color:rgba(125,211,252,.45)}
+    .spotlight .card-actions{flex-wrap:wrap}
+    .spotlight .link{flex:0 1 auto}
+    .spotlight .card-head{flex-direction:column}
+    .spotlight .card-badges{max-width:none;justify-content:flex-start}
+    .spotlight .card-body{padding:16px;gap:7px}
+    .spotlight h2{font-size:clamp(20px,2.4vw,27px)}
+    .spotlight .desc{font-size:15px;color:var(--text)}
+    .spotlight .labels{display:none}
+    .spotlight-label,.spotlight-note,.thumb-caption{margin:0;font-size:13px}
+    .spotlight-label{font-weight:750;color:var(--accent)}
+    .spotlight-note,.thumb-caption{color:var(--muted)}
+    .spotlight figure{margin:0;display:grid;align-content:center;background:#fff}
+    .spotlight .thumb,.spotlight .thumb img{height:150px;background:#fff}
+    .thumb-caption{text-align:center;padding:5px 8px 8px;color:#304e61}
+    @media(min-width:700px){
+      .spotlight{display:grid;grid-template-columns:minmax(210px,28%) 1fr}
+      .spotlight figure{grid-row:span 2}
+      .spotlight .thumb,.spotlight .thumb img{height:clamp(160px,17vw,205px)}
+    }
     .empty{grid-column:1/-1;text-align:center;padding:32px 18px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
     footer{margin-top:22px;color:var(--muted2);font-size:12px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}
     .footer-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -340,6 +360,9 @@
       item.category,
       item.level,
       item.desc,
+      item.spotlight,
+      item.accessNote,
+      item.releaseNote,
       ...(item.tags || [])
     ].join(" • ");
     return normalize(haystack).includes(normalize(query));
@@ -388,7 +411,7 @@
       .slice(0, 2)
       .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
     const thumbnail = item.thumb
-      ? `<img src="${escapeAttr(item.thumb)}" alt="Vorschaubild zu ${title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      ? `<img src="${escapeAttr(item.thumb)}" alt="${item.thumbAlt ? escapeAttr(item.thumbAlt) : `Vorschaubild zu ${title}`}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
          <div class="fallback" style="display:none"><span class="fallback-icon">⚗️</span><span class="fallback-title">${title}</span></div>`
       : `<div class="fallback"><span class="fallback-icon">⚗️</span><span class="fallback-title">${title}</span></div>`;
     const repo = item.repo
@@ -400,21 +423,27 @@
       ? '<span class="featured-marker">NEU &amp; AKTUELL</span>'
       : "";
 
-    return `<article class="card">
-      <div class="thumb">${thumbnail}</div>
+    const preview = `<div class="thumb">${thumbnail}</div>`;
+    return `<article class="card${item.spotlight ? " spotlight" : ""}" id="${escapeAttr(item.id)}">
+      ${item.caption ? `<figure>${preview}<figcaption class="thumb-caption">${escapeHtml(item.caption)}</figcaption></figure>` : preview}
       <div class="card-body">
+        ${item.spotlight ? `<p class="spotlight-label">${escapeHtml(item.spotlight)}</p>` : ""}
         <div class="card-head">
           <div class="card-title-group"><h2>${title}</h2>${featuredMarker}</div>
           <div class="card-badges">${categoryBadges}</div>
         </div>
         <p class="desc">${description}</p>
+        ${item.accessNote ? `<p class="spotlight-note">${escapeHtml(item.accessNote)}</p>` : ""}
+        ${item.releaseNote ? `<p class="spotlight-note">${escapeHtml(item.releaseNote)}</p>` : ""}
         <div class="labels">
           ${level ? `<span class="level">${level}</span>` : ""}
           ${tags}
         </div>
       </div>
       <div class="card-actions">
-        <a class="link primary" href="${escapeAttr(toolUrl)}" target="_blank" rel="noopener">${linkIcon()} ${openLabel}</a>
+        <a class="link primary" href="${escapeAttr(toolUrl)}" target="_blank" rel="noopener">${linkIcon()} ${item.spotlight ? "Labor öffnen" : openLabel}</a>
+        ${item.courseUrl ? `<a class="link" href="${escapeAttr(item.courseUrl)}" target="_blank" rel="noopener">Begleitkurs</a>` : ""}
+        ${item.materialsUrl ? `<a class="link" href="${escapeAttr(item.materialsUrl)}" target="_blank" rel="noopener">Materialien</a>` : ""}
         ${repo}
       </div>
     </article>`;

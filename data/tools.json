@@ -1,5 +1,31 @@
 [
   {
+    "id": "kch_cox_labor",
+    "title": "COX-LABOR – Wirkstoffdocking",
+    "org": "Erich Kerzendorfer",
+    "url": "https://ekerzendorfer.github.io/COX_LAB/index.html?v=0.5e",
+    "courseUrl": "https://ekerzendorfer.github.io/CHEMIE-MIT-KI-ONLINEKURS/proteinfaltung/cox-labor/",
+    "materialsUrl": "https://ekerzendorfer.github.io/COX_LAB/materialien.html",
+    "type": "Tool",
+    "category": "Biochemie & Proteine",
+    "level": "SEK2",
+    "lang": "DE",
+    "spotlight": "Teil 3 · Moleküle und Proteine",
+    "desc": "Wie bindet Ibuprofen an ein Enzym? Untersuche Bindungstaschen, miss Atomabstände und prüfe Vorhersagen von Boltz-2 und AlphaFold 3 am Experiment.",
+    "accessNote": "Der geführte Forschungsweg für die AHS SEK2 nutzt vorberechnete Daten. Du kannst direkt im Browser starten – ohne KI-Konto, Installation oder eigene GPU.",
+    "releaseNote": "V0.5e einschließlich illustriertem Lehrkräfteband freigegeben.",
+    "tags": [
+      "Moleküle & Struktur",
+      "Docking",
+      "Ibuprofen"
+    ],
+    "featured": true,
+    "updated": "2026-12-04",
+    "thumb": "assets/thumbs/kch_cox_labor.webp",
+    "thumbAlt": "S-Ibuprofen in COX-2. Die gemessenen Abstände zu Tyr355 und Arg120 betragen 2,42 Å und 3,01 Å.",
+    "caption": "S-Ibuprofen in COX-2 · Röntgenstruktur 4PH9"
+  },
+  {
     "id": "kch_messwert_lab",
     "title": "MESSWERT_LAB",
     "org": "Erich Kerzendorfer",
