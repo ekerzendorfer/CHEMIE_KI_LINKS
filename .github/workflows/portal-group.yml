@@ -11,3 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node tests/molecule-group.test.cjs
+      - name: Install lightweight browser driver
+        run: npm install --no-save --ignore-scripts playwright-core
+      - name: Check compact card and mobile layout in installed Chrome
+        run: node tests/molecule-group-browser.cjs
