@@ -191,6 +191,22 @@
       .spotlight figure{grid-row:span 2}
       .spotlight .thumb,.spotlight .thumb img{height:clamp(160px,17vw,205px)}
     }
+    /* Compact full-width tool family: lead and three short tool rows. */
+    .tool-group{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr);gap:17px;padding:14px 16px;align-items:center}
+    .group-lead{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+    .tool-group h2{font-size:clamp(20px,2.1vw,25px);line-height:1.13}
+    .tool-group .desc{font-size:14px;margin:0;line-height:1.45}
+    .tool-group .spotlight-note{font-size:12px}
+    .group-open{margin:2px 0;align-self:flex-start;flex:none}
+    .group-tools{display:grid;gap:5px;min-width:0}
+    .group-heading{font-size:12px;color:var(--muted);margin:0 0 1px;font-weight:650}
+    .group-tool{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:rgba(255,255,255,.025)}
+    .group-tool:hover,.group-tool:focus-visible{background:rgba(125,211,252,.10);border-color:var(--accent)}
+    .group-tool strong{font-size:14px;display:block;line-height:1.25;overflow-wrap:anywhere}
+    .group-tool small{font-size:12px;color:var(--muted);display:block;line-height:1.3;margin-top:3px}
+    .group-environment{font-size:11px;color:var(--accent);white-space:nowrap;flex-shrink:0}
+    @media(max-width:720px){.tool-group{grid-template-columns:1fr;gap:12px}.group-tool{padding:9px 10px}}
+    @media(max-width:400px){.group-tool{align-items:flex-start;flex-direction:column;gap:3px}}
     .empty{grid-column:1/-1;text-align:center;padding:32px 18px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
     footer{margin-top:22px;color:var(--muted2);font-size:12px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}
     .footer-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -301,6 +317,14 @@
     banner.style.display = message ? "block" : "none";
   }
 
+  function visibleTools() {
+    return TOOLS.filter(item => item.hidden !== true && !item.groupedIn);
+  }
+  function groupMembers(item) {
+    return (Array.isArray(item.groupTools) ? item.groupTools : []).map(id =>
+      TOOLS.find(t => t.id === id && t.groupedIn === item.id && t.hidden !== true)
+    ).filter(Boolean);
+  }
   function orderedCategories() {
     const preferred = [
       "Grundlagen & Üben",
@@ -309,7 +333,7 @@
       "Biochemie & Proteine",
       "Begleitung & Material"
     ];
-    const available = uniq(TOOLS.map((item) => item.category).filter(Boolean));
+    const available = uniq(visibleTools().map((item) => item.category).filter(Boolean));
     return [
       ...preferred.filter((category) => available.includes(category)),
       ...available.filter((category) => !preferred.includes(category))
@@ -363,13 +387,14 @@
       item.spotlight,
       item.accessNote,
       item.releaseNote,
-      ...(item.tags || [])
+      ...(item.tags || []),
+      ...groupMembers(item).flatMap(t => [t.title,t.desc,t.environment,...(t.tags || [])])
     ].join(" • ");
     return normalize(haystack).includes(normalize(query));
   }
 
   function filteredTools() {
-    const filtered = TOOLS.filter((item) => {
+    const filtered = visibleTools().filter((item) => {
       if (state.category === "featured" && item.featured !== true) return false;
       const categoryMatches = item.category === state.category || (item.tags || []).includes(state.category);
       if (state.category !== "all" && state.category !== "featured" && !categoryMatches) return false;
@@ -395,7 +420,19 @@
     </svg>`;
   }
 
+  function groupCardTemplate(item) {
+    const links = groupMembers(item).map(t => `<a class="group-tool" href="${escapeAttr(t.url)}" target="_blank" rel="noopener noreferrer">
+        <span><strong>${escapeHtml(t.title)}</strong><small>${escapeHtml(t.desc)}</small></span><span class="group-environment">${escapeHtml(t.environment)} ↗</span></a>`).join("");
+    return `<article class="card spotlight tool-group" id="${escapeAttr(item.id)}">
+      <div class="group-lead"><p class="spotlight-label">${escapeHtml(item.spotlight)}</p>
+      <h2>${escapeHtml(item.title)}</h2><p class="desc">${escapeHtml(item.desc)}</p>
+      <a class="link primary group-open" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">${linkIcon()} Forschungswege öffnen</a>
+      <p class="spotlight-note">${escapeHtml(item.accessNote)}</p></div>
+      <div class="group-tools"><p class="group-heading">Einzelwerkzeuge direkt nutzen</p>${links}</div>
+    </article>`;
+  }
   function cardTemplate(item) {
+    if (Array.isArray(item.groupTools) && item.groupTools.length) return groupCardTemplate(item);
     const title = escapeHtml(item.title || "—");
     const description = escapeHtml(item.desc || "");
     const category = escapeHtml(item.category || "Tool");
@@ -455,7 +492,7 @@
     grid.innerHTML = filtered.length
       ? filtered.map(cardTemplate).join("")
       : '<div class="empty">Keine passenden Werkzeuge gefunden. Bitte Suchbegriff oder Filter ändern.</div>';
-    $("resultInfo").textContent = `${filtered.length} von ${TOOLS.length} Werkzeugen`;
+    $("resultInfo").textContent = `${filtered.length} von ${visibleTools().length} Werkzeugen / Verbünden`;
   }
 
   function resetFilters() {

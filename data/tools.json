@@ -1,5 +1,32 @@
 [
   {
+    "id": "kch_molekuel_werkstatt",
+    "title": "MOLEKÜL-WERKSTATT – Forschungswege",
+    "org": "Erich Kerzendorfer",
+    "url": "https://ekerzendorfer.github.io/MOLEKUELWERKSTATT/",
+    "repo": "https://github.com/ekerzendorfer/MOLEKUELWERKSTATT",
+    "type": "Tool",
+    "category": "Moleküle & Struktur",
+    "level": "SEK1/SEK2",
+    "lang": "DE",
+    "spotlight": "Teil 3 · Moleküle und Proteine",
+    "desc": "Neun geführte Forschungswege von der Strukturformel bis zum Wirkstoff. Vermuten, untersuchen, deuten und sichern – mit optionaler wissenschaftlicher Vertiefung.",
+    "accessNote": "Werkstatt im Browser; Lern- und Rechenlabor in Google Colab.",
+    "tags": [
+      "Moleküle",
+      "Isomerie",
+      "Dipole",
+      "Wirkstoffe"
+    ],
+    "featured": true,
+    "updated": "2026-12-08",
+    "groupTools": [
+      "kch_mollab_pro",
+      "kch_mol_lab_didactic",
+      "kch_mol_lab"
+    ]
+  },
+  {
     "id": "kch_cox_labor",
     "title": "COX-LABOR – Wirkstoffdocking",
     "org": "Erich Kerzendorfer",
@@ -207,7 +234,7 @@
   },
   {
     "id": "kch_mol_lab_didactic",
-    "title": "MOL_LAB DIDACTIC",
+    "title": "MOL_LAB DIDACTIC – Lernlabor",
     "org": "Erich Kerzendorfer",
     "url": "https://colab.research.google.com/github/ekerzendorfer/MOL_LAB_DIDACTIC/blob/main/MOL_LAB_DIDACTIC_v0_4_2.ipynb",
     "repo": "https://github.com/ekerzendorfer/MOL_LAB_DIDACTIC",
@@ -215,19 +242,21 @@
     "category": "Moleküle & Struktur",
     "level": "SEK2",
     "lang": "DE",
-    "desc": "Didaktisch kuratierte Molekülwerkstatt zu Geometrie, Polarität, Löslichkeit, Isomerie, Konformeren und funktionellen Gruppen.",
+    "desc": "Kuratierte Vergleiche, Modelle und Stoffdaten.",
     "tags": [
       "Moleküle",
       "Struktur-Eigenschaft",
       "Colab"
     ],
-    "featured": true,
+    "featured": false,
     "updated": "2026-07-28",
-    "thumb": "assets/thumbs/kch_mol_lab_didactic.webp?v=20261123"
+    "thumb": "assets/thumbs/kch_mol_lab_didactic.webp?v=20261123",
+    "groupedIn": "kch_molekuel_werkstatt",
+    "environment": "Google Colab"
   },
   {
     "id": "kch_mollab_pro",
-    "title": "MOLLAB PRO",
+    "title": "MOLLAB PRO – 2D/3D-Studio",
     "org": "Erich Kerzendorfer",
     "url": "https://ekerzendorfer.github.io/MOLLAB_PRO/",
     "repo": "https://github.com/ekerzendorfer/MOLLAB_PRO",
@@ -235,35 +264,40 @@
     "category": "Moleküle & Struktur",
     "level": "SEK2",
     "lang": "DE",
-    "desc": "Molekülgeometrie vom 2D-Entwurf bis zum quantenchemisch optimierten 3D-Modell erkunden.",
+    "desc": "Zeichnen, räumlich betrachten und messen.",
     "tags": [
       "Molekülgeometrie",
       "3D",
-      "Modellierung"
+      "Editor"
     ],
     "featured": false,
     "thumb": "assets/thumbs/kch_mol_lab_pro.webp",
-    "updated": ""
+    "updated": "",
+    "groupedIn": "kch_molekuel_werkstatt",
+    "environment": "Browser"
   },
   {
     "id": "kch_mol_lab",
-    "title": "MOL_LAB",
+    "title": "MOL_LAB – Rechenlabor",
     "org": "Erich Kerzendorfer",
-    "url": "https://ekerzendorfer.github.io/MOL_LAB/",
+    "url": "https://colab.research.google.com/github/ekerzendorfer/MOL_LAB/blob/main/MOL_LAB.ipynb",
     "repo": "https://github.com/ekerzendorfer/MOL_LAB",
     "type": "Tool",
     "category": "Moleküle & Struktur",
     "level": "SEK2",
     "lang": "DE",
-    "desc": "Moleküle aus SMILES erzeugen, in 2D und 3D darstellen, optimieren, analysieren und exportieren.",
+    "desc": "Kraftfelder, Konformere, Geometriemessung, xTB.",
     "tags": [
-      "Moleküle",
-      "3D",
-      "RDKit"
+      "RDKit",
+      "MMFF/UFF",
+      "xTB",
+      "Konformere"
     ],
     "thumb": "assets/thumbs/kch_mol_lab.webp",
     "featured": false,
-    "updated": ""
+    "updated": "",
+    "groupedIn": "kch_molekuel_werkstatt",
+    "environment": "Google Colab"
   },
   {
     "id": "kch_mol_lab_tasks",
@@ -283,7 +317,9 @@
     ],
     "thumb": "assets/thumbs/kch_mol_lab_tasks.webp",
     "featured": false,
-    "updated": ""
+    "updated": "",
+    "hidden": true,
+    "archiveNote": "Vorläufig aus dem Portal ausgeblendet; Repository und direkte Adresse bleiben erhalten."
   },
   {
     "id": "kch_proteinlabor",

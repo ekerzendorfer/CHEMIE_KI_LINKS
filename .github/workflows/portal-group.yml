@@ -1,0 +1,13 @@
+name: Portal group regression
+on:
+  push:
+    branches: [main, molekuel-werkstatt-verbund]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests/molecule-group.test.cjs

@@ -151,3 +151,7 @@ Derzeit betrifft das insbesondere:
 - MOLLAB PRO
 - IONENFISCHEN
 - CHEMSNAKE
+
+## Molekülverbund – Prüffassung 08.12.2026
+
+Eine kompakte, über die volle Breite reichende Verbundkachel mit der MOLEKÜL-WERKSTATT als Hauptzugang und drei direkten Werkzeuglinks. `groupTools` referenziert bestehende Datensätze, `groupedIn` blendet deren Einzelkarten aus; `hidden: true` blendet MOL_LAB_TASKS aus, ohne den Datensatz oder das Repository zu löschen. Die Suche findet auch die gruppierten Werkzeugnamen und Tags. COX-LAB und alle anderen Kacheln unverändert. Spätere GEN-PROTEIN-Kachel bewusst nicht enthalten. Vor Veröffentlichung Darstellung und Filter prüfen. Der JSON-Editor erhält Zusatzfelder durch Übernahme bestehender Datensätze; Gruppierung/hidden werden derzeit in JSON gepflegt.
